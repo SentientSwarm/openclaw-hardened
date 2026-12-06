@@ -30,6 +30,7 @@
     path: /etc/systemd/system/docker.service.d
     state: directory
     mode: "0755"
+  when: docker.pipelock_proxy | bool
 
 - name: Write Docker proxy environment
   copy:
@@ -40,6 +41,14 @@
       Environment="NO_PROXY=localhost,127.0.0.1,{{ network.subnet }},{{ network.docker_cidr }}"
     dest: /etc/systemd/system/docker.service.d/http-proxy.conf
     mode: "0644"
+  when: docker.pipelock_proxy | bool
+  notify: restart docker
+
+- name: Remove the Docker proxy drop-in (dockerd pulls directly)
+  file:
+    path: /etc/systemd/system/docker.service.d/http-proxy.conf
+    state: absent
+  when: not (docker.pipelock_proxy | bool)
   notify: restart docker
 
 - name: Write Docker daemon.json

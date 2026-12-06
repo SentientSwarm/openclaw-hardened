@@ -267,6 +267,7 @@ Docker / gVisor hardening settings.
 | `docker.no_new_privileges` | bool | `true` | Set `no-new-privileges` security option |
 | `docker.log_max_size` | string | `10m` | Max size per log file |
 | `docker.log_max_file` | string | `3` | Max number of rotated log files |
+| `docker.pipelock_proxy` | bool | `true` | Route dockerd's image pulls through the host's Pipelock (`/etc/systemd/system/docker.service.d/http-proxy.conf`). `false` removes that drop-in so dockerd pulls directly, for a host whose agents egress has moved off Pipelock |
 
 ### ollama
 
